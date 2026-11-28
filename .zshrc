@@ -1,3 +1,12 @@
+# BEGIN iTerm2 tmux auto-start
+# Run before Powerlevel10k; reuse a persistent session without nesting tmux.
+if [[ -o interactive && "${TERM_PROGRAM:-}" == "iTerm.app" &&
+      -z "${TMUX:-}" && -t 0 && -t 1 &&
+      -x /opt/homebrew/bin/tmux ]]; then
+  command /opt/homebrew/bin/tmux new-session -A -s main
+fi
+# END iTerm2 tmux auto-start
+
 # Enable Powerlevel10k instant prompt.
 # Keep this near the top of ~/.zshrc.
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
@@ -303,3 +312,4 @@ if [[ -e "$HOME/.iterm2_shell_integration.zsh" ]]; then
   source "$HOME/.iterm2_shell_integration.zsh"
 fi
 unsetopt AUTO_CD
+alias netmon=~/NetworkMonitor/bin/netmon
